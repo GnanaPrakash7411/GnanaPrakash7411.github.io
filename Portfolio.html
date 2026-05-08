@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gnana Prakash G | Software Developer & Researcher</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --accent: #10b981;
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text: #f8fafc;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+        .bg-glow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #0f172a 100%); z-index: -1; }
+        .blob { position: absolute; width: 600px; height: 600px; background: var(--primary); filter: blur(140px); border-radius: 50%; opacity: 0.1; animation: float 20s infinite alternate; }
+        @keyframes float { from { transform: translate(-10%, -10%); } to { transform: translate(30%, 30%); } }
+
+        header { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 20px; }
+        h1 { font-size: clamp(3rem, 8vw, 5rem); margin: 0; background: linear-gradient(to right, #fff, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+        .tagline { font-size: 1.1rem; color: var(--primary); font-weight: 600; letter-spacing: 4px; margin-bottom: 1rem; }
+
+        .container { max-width: 1100px; margin: auto; padding: 2rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+
+        .card { background: var(--card-bg); backdrop-filter: blur(16px); border: 1px solid var(--border); padding: 2.5rem; border-radius: 28px; transition: 0.4s; position: relative; overflow: hidden; }
+        .card:hover { border-color: var(--primary); transform: translateY(-10px); }
+        
+        .badge { background: var(--primary); color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; position: absolute; top: 20px; right: 20px; }
+
+        .skill-tag { background: var(--glass); border: 1px solid var(--border); padding: 0.6rem 1.2rem; border-radius: 12px; margin: 0.3rem; display: inline-block; font-size: 0.85rem; transition: 0.3s; }
+        .skill-tag:hover { background: var(--primary); transform: scale(1.05); }
+
+        .primary-btn { 
+            padding: 1.2rem 3rem; 
+            border-radius: 50px; 
+            background: var(--primary); 
+            color: white; 
+            font-weight: 700; 
+            border: none; 
+            cursor: pointer; 
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+            transition: 0.3s;
+            margin-top: 2rem;
+        }
+        .primary-btn:hover { transform: translateY(-3px); background: #4f46e5; }
+
+        #modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.95); z-index: 2000; justify-content: center; align-items: center; }
+        .modal-box { background: #1e293b; padding: 3rem; border-radius: 32px; width: 90%; max-width: 450px; text-align: center; border: 1px solid var(--primary); position: relative; }
+        .contact-link { display: block; padding: 1.2rem; margin: 1rem 0; background: var(--glass); color: white; text-decoration: none; border-radius: 16px; transition: 0.3s; border: 1px solid var(--border); font-weight: 600; }
+        .contact-link:hover { background: var(--primary); border-color: white; }
+
+        h2 { font-size: 2rem; margin-bottom: 1.5rem; }
+        .highlight { color: var(--primary); }
+    </style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div class="blob"></div>
+
+<header>
+    <p class="tagline">DEVELOPER • RESEARCHER • EDUCATOR</p>
+    <h1>Gnana Prakash G</h1>
+    <p style="max-width: 700px; color: #94a3b8; font-size: 1.2rem; line-height: 1.8;">
+        Master of Computer Applications & PhD Scholar. Bridge-builder between complex academic research and high-performance industry software.
+    </p>
+    <button class="primary-btn" onclick="openModal()">Let's Connect</button>
+</header>
+
+<div class="container">
+    <div class="grid">
+        <div class="card">
+            	
+            <h2>Academic Excellence</h2>
+            <p><strong>MCA | 8.24 CGPA</strong><br><span style="color: #94a3b8;">B.M.S. Institute of Technology</span></p>
+            <p><strong>BCA | 7.96 CGPA</strong><br><span style="color: #94a3b8;">BIMS, Bengaluru</span></p>
+            <hr style="border-color: var(--border); margin: 1.5rem 0;">
+            <p class="highlight"><strong>UGC NET & KSET Qualified</strong></p>
+            <p style="font-size: 0.9rem; color: #94a3b8;">National level recognition for technical & research aptitude.</p>
+        </div>
+
+        <div class="card">
+            <span class="badge">PhD SCHOLAR</span>
+            <h2>Active Research</h2>
+            <p>Currently pursuing a <strong>PhD in Computer Science</strong>, focusing on advanced computational logic and system optimization.</p>
+            <p style="color: var(--accent);">✔ Specialized in Computer Architecture</p>
+            <p style="color: var(--accent);">✔ Expert in Java & Python Research</p>
+            <p style="color: var(--accent);">✔ Academic Content Architect</p>
+        </div>
+    </div>
+
+    <br><br>
+
+    <section class="card" style="width: 100%;">
+        <h2>Subjects Handled</h2>
+        <div style="display: flex; flex-wrap: wrap;">
+            <span class="skill-tag">Python (NPTEL Scripting)</span>
+            <span class="skill-tag">Java (Advanced OOPs)</span>
+            <span class="skill-tag">Full Stack Development</span>
+            <span class="skill-tag">C/C++ Programming</span>
+            <span class="skill-tag">Electronic Content Design</span>
+            <span class="skill-tag">Computer Assembly & Repair</span>
+            <span class="skill-tag">Linux/Unix Systems</span>
+            <span class="skill-tag">SQL Database Design</span>
+        </div>
+    </section>
+
+    <section class="card" style="width: 100%;">
+        <h2>Professional Impact</h2>
+        <h3 class="highlight">Assistant Professor | B.M.S. College for Women</h3>
+        <p style="margin-top: -10px; font-weight: 600;">2023 — Present</p>
+        <ul style="color: #94a3b8; font-size: 1.1rem;">
+            <li>Managed end-to-end <strong>Project Lifecycles</strong> for student Java and Web applications.</li>
+            <li>Engineered hardware-software infrastructure for advanced laboratory training.</li>
+            <li>Mastered and delivered curriculum on <strong>Internet Technologies</strong> and <strong>Object-Oriented Programming</strong>.</li>
+            <li>Awarded NPTEL FDP certification in "The Joy of Computing using Python."</li>
+        </ul>
+    </section>
+</div>
+
+<div id="modal">
+    <div class="modal-box">
+        <span style="position: absolute; top: 20px; right: 20px; cursor: pointer; color: #64748b; font-size: 1.5rem;" onclick="closeModal()">✕</span>
+        <h2 style="margin-top: 0;">Contact Details</h2>
+        <a href="mailto:gnanaprakash926@gmail.com" class="contact-link">📧 gnanaprakash926@gmail.com</a>
+        <a href="https://linkedin.com/in/gnanaprakash-g" target="_blank" class="contact-link">🔗 LinkedIn Profile</a>
+        <a href="tel:+917411484527" class="contact-link">📞 +91 7411484527</a>
+        <p style="font-size: 0.8rem; color: #64748b; margin-top: 2rem;">Based in Bengaluru, India</p>
+    </div>
+</div>
+
+<script>
+    function openModal() { document.getElementById('modal').style.display = 'flex'; }
+    function closeModal() { document.getElementById('modal').style.display = 'none'; }
+    window.onclick = function(e) { if(e.target == document.getElementById('modal')) closeModal(); }
+</script>
+
+</body>
+</html>
